@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Valery ❤️</title>
+
+<style>
+
+body{
+background:black;
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.letra{
+position:absolute;
+color:#ff2a2a;
+font-size:22px;
+font-weight:bold;
+text-shadow:0 0 10px red,0 0 20px red,0 0 40px red;
+}
+
+.particula{
+position:absolute;
+color:#ff4d6d;
+font-size:18px;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+
+const texto="Valery ";
+const letras=[];
+const total=220;
+
+for(let i=0;i<total;i++){
+let span=document.createElement("span");
+span.className="letra";
+span.innerText=texto;
+document.body.appendChild(span);
+letras.push(span);
+}
+
+let angulo=0;
+let latido=0;
+
+function animar(){
+
+angulo+=0.01;
+latido=Math.sin(Date.now()*0.005)*2;
+
+letras.forEach((span,i)=>{
+
+let t=i*0.12;
+
+let x=16*Math.pow(Math.sin(t),3);
+let y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+
+let xr=x*Math.cos(angulo)-y*Math.sin(angulo);
+let yr=x*Math.sin(angulo)+y*Math.cos(angulo);
+
+span.style.left=window.innerWidth/2+xr*(18+latido)+"px";
+span.style.top=window.innerHeight/2+yr*(18+latido)+"px";
+
+});
+
+requestAnimationFrame(animar);
+
+}
+
+animar();
+
+
+/* corazones flotando */
+
+function crearCorazon(){
+
+let h=document.createElement("div");
+h.className="particula";
+h.innerText="❤";
+
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=window.innerHeight+"px";
+
+document.body.appendChild(h);
+
+let y=window.innerHeight;
+
+let anim=setInterval(()=>{
+
+y-=2;
+h.style.top=y+"px";
+
+if(y<0){
+clearInterval(anim);
+h.remove();
+}
+
+},16);
+
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+</html>
